@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate cannabis retail profit per unit, total profit, gross margin percentage, and markup percentage from cost, retail price, and quantity.">
+  <title>Cannabis Retail Margin and Markup Calculator | 420Calc</title>
+  <link rel="canonical" href="https://420calc.com/margin.html">
+  <meta property="og:title" content="Cannabis Retail Margin and Markup Calculator | 420Calc">
+  <meta property="og:description" content="Calculate cannabis retail profit per unit, total profit, gross margin percentage, and markup percentage from cost, retail price, and quantity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://420calc.com/margin.html">
+  <meta property="og:image" content="https://420calc.com/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cannabis Retail Margin and Markup Calculator | 420Calc">
+  <meta name="twitter:description" content="Calculate cannabis retail profit per unit, total profit, gross margin percentage, and markup percentage from cost, retail price, and quantity.">
+  <meta name="twitter:image" content="https://420calc.com/assets/logo.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="margin">
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <img src="img/logo.png" alt="420Calc logo" class="nav-logo">
+        <span>420Calc</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bulk.html">Bulk</a>
+        <a href="ipr.html">Infused</a>
+        <a href="margin.html" aria-current="page">Margin</a>
+        <a href="edibles.html">Edibles</a>
+        <a href="units.html">Units</a>
+        <a href="spend.html">Spend</a>
+        <a href="dab.html">Dab</a>
+        <a href="rating.html">Rating</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-title" aria-labelledby="page-title">
+      <h1 id="page-title">Margin Calculator</h1>
+      <p>Check unit profit, total profit, gross margin, and markup from cost, retail price, and quantity.</p>
+    </section>
+
+    <section class="calculator-shell" aria-label="Margin calculator">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Inputs</h2>
+        </div>
+        <form class="calc-form" id="margin-form">
+          <div class="field">
+            <label for="margin-cost">Cost</label>
+            <div class="input-wrap prefix">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input id="margin-cost" name="margin-cost" type="number" inputmode="decimal" min="0" step="0.01" value="18">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="margin-retail-price">Retail price</label>
+            <div class="input-wrap prefix">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input id="margin-retail-price" name="margin-retail-price" type="number" inputmode="decimal" min="0" step="0.01" value="35">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="margin-quantity">Quantity</label>
+            <input id="margin-quantity" name="margin-quantity" type="number" inputmode="numeric" min="0" step="1" value="24">
+          </div>
+
+          <div class="form-actions">
+            <button class="button secondary" id="reset-results" type="button">Reset</button>
+            <button class="button" id="copy-results" type="button">Copy Results</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" id="margin-results">
+        <div class="panel-header">
+          <h2>Results</h2>
+        </div>
+        <div class="results">
+          <div class="result-hero" data-copy-row>
+            <span data-label>Total profit</span>
+            <strong id="margin-total-profit" data-value>$0.00</strong>
+            <p>Profit per unit multiplied by quantity.</p>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item" data-copy-row>
+              <span data-label>Profit per unit</span>
+              <strong id="margin-profit-unit" data-value>$0.00</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Gross margin percentage</span>
+              <strong id="margin-gross-margin" data-value>0.0%</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Markup percentage</span>
+              <strong id="margin-markup" data-value>0.0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="formula-panel">
+      <summary>Formula &amp; Assumptions</summary>
+      <div class="formula-content">
+        <p>This calculator treats cost and retail price as per-unit values and multiplies profit by quantity.</p>
+        <ul>
+          <li>Profit per unit = retail price - cost</li>
+          <li>Total profit = profit per unit x quantity</li>
+          <li>Gross margin = profit per unit / retail price</li>
+          <li>Markup = profit per unit / cost</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2007-2026 Washed Limited Co.</span>
+      <span>420Calc margin desk.</span>
+      <span class="disclaimer">Calculations are estimates only and are not legal, tax, regulatory, labeling, or compliance advice.</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

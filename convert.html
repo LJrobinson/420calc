@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+Code: LJ Robinson
+Born: 02/08/2023
+Ver:  1.0
+Date: 02/08/2023
+-->
+<html class="no-js" lang="">
+<script src="js/convert.js"></script>
+<head>
+<meta charset="utf-8">
+<title>THC Conversion Calculator</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+	.header {
+		text-align: center;
+	}
+	body {
+		margin: auto;
+		text-align: center;
+		width: auto;
+	}
+	.maincontent {
+		text-align: center;
+	}
+	.footer {
+		background: #000000;
+		bottom: 0;
+		color: #FFFFFF;
+		height: 60px;
+		position: fixed;
+		text-align: center;
+		width: 100%;
+	}  
+</style>
+</head>
+<header class="header">
+</header>
+<body>
+	<div id="maincontent">
+		<a href="http://www.420calc.com/"><img src="img/Washed_Logo_R_Transparent_Big.png" width="250" height="250" alt=""/></a>
+		<h1>Welcome to 420Calc.com</h1>
+		<h4>Your Plug for Calculating <u><b>INFUSED</b></u> Pre-Rolls!</h4><br>
+		<br>
+		<label for="dabPercent">Concentrate Percentage</label><br>
+		<input type="text" id="dabPercent" placeholder="Concentrate Percentage" onchange="iprCalc()"><br>
+		<br>
+		<label for="dabWeight">Concentrate Weight (In Grams)</label><br>
+		<input type="text" id="dabWeight" placeholder="Concentrate Weight in Grams" onchange="iprCalc()"><br>
+		<br>
+		<label for="flowerPercent">Flower Percentage</label><br>
+		<input type="text" id="flowerPercent" placeholder="Flower Percentage" onchange="iprCalc()"><br>
+		<br>
+		<label for="flowerWeight">Flower Weight (In Grams)</label><br>
+		<input type="text" id="flowerWeight" placeholder="Flower Weight in Grams" onchange="iprCalc()"><br>
+		<br>
+		<label for="iprPercent">Infused Pre-Roll Percentage</label><br>
+		<input type="text" id="iprPercent" placeholder="60% is pretty lit"><br>
+		<br>
+		<label for="iprWeight">Infused Pre-Roll Weight</label><br>
+		<input type="text" id="iprWeight" placeholder="1g is Average"><br>
+		<br>
+		
+		
+	
+		<div id="myTest"></div>
+	</div>
+<footer class="footer">
+	<br><span>&copy; Copyright 2007-2023 Washed Limited Co. All Rights Reserved.</span>
+</footer>
+</body>
+</html>

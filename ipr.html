@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate infused pre-roll THC potency from flower weight, flower THC, concentrate weight, concentrate THC, roll count, and production loss.">
+  <title>Infused Pre-Roll THC Calculator for Cannabis Production | 420Calc</title>
+  <link rel="canonical" href="https://420calc.com/ipr.html">
+  <meta property="og:title" content="Infused Pre-Roll THC Calculator for Cannabis Production | 420Calc">
+  <meta property="og:description" content="Calculate infused pre-roll THC potency from flower weight, flower THC, concentrate weight, concentrate THC, roll count, and production loss.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://420calc.com/ipr.html">
+  <meta property="og:image" content="https://420calc.com/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Infused Pre-Roll THC Calculator for Cannabis Production | 420Calc">
+  <meta name="twitter:description" content="Calculate infused pre-roll THC potency from flower weight, flower THC, concentrate weight, concentrate THC, roll count, and production loss.">
+  <meta name="twitter:image" content="https://420calc.com/assets/logo.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="ipr">
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <img src="img/logo.png" alt="420Calc logo" class="nav-logo">
+        <span>420Calc</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bulk.html">Bulk</a>
+        <a href="ipr.html" aria-current="page">Infused</a>
+        <a href="margin.html">Margin</a>
+        <a href="edibles.html">Edibles</a>
+        <a href="units.html">Units</a>
+        <a href="spend.html">Spend</a>
+        <a href="dab.html">Dab</a>
+        <a href="rating.html">Rating</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-title" aria-labelledby="page-title">
+      <h1 id="page-title">Infused Pre-Roll Calculator</h1>
+      <p>Blend flower and concentrate inputs into total THC, per-roll potency, final blend percentage, and milligrams per gram.</p>
+    </section>
+
+    <section class="calculator-shell" aria-label="Infused pre-roll calculator">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Inputs</h2>
+        </div>
+        <form class="calc-form" id="ipr-form">
+          <div class="field">
+            <label for="flower-weight">Flower weight</label>
+            <div class="input-wrap suffix">
+              <input id="flower-weight" name="flower-weight" type="number" inputmode="decimal" min="0" step="0.01" value="28">
+              <span class="input-suffix" aria-hidden="true">g</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="flower-thc">Flower THC percentage</label>
+            <div class="input-wrap suffix">
+              <input id="flower-thc" name="flower-thc" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="24">
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="concentrate-weight">Concentrate weight</label>
+            <div class="input-wrap suffix">
+              <input id="concentrate-weight" name="concentrate-weight" type="number" inputmode="decimal" min="0" step="0.01" value="4">
+              <span class="input-suffix" aria-hidden="true">g</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="concentrate-thc">Concentrate THC percentage</label>
+            <div class="input-wrap suffix">
+              <input id="concentrate-thc" name="concentrate-thc" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="78">
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="roll-count">Number of pre-rolls</label>
+            <input id="roll-count" name="roll-count" type="number" inputmode="numeric" min="0" step="1" value="32">
+          </div>
+
+          <div class="field">
+            <label for="loss-percent">Loss percentage</label>
+            <div class="input-wrap suffix">
+              <input id="loss-percent" name="loss-percent" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0">
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button secondary" id="reset-results" type="button">Reset</button>
+            <button class="button" id="copy-results" type="button">Copy Results</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" id="ipr-results">
+        <div class="panel-header">
+          <h2>Results</h2>
+        </div>
+        <div class="results">
+          <div class="result-hero" data-copy-row>
+            <span data-label>THC mg per pre-roll</span>
+            <strong id="ipr-per-roll" data-value>0mg</strong>
+            <p>Estimated from usable total THC divided by roll count.</p>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item" data-copy-row>
+              <span data-label>Total flower THC mg</span>
+              <strong id="ipr-flower-thc" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Total concentrate THC mg</span>
+              <strong id="ipr-concentrate-thc" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Total THC mg</span>
+              <strong id="ipr-total-thc" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Total blend weight</span>
+              <strong id="ipr-blend-weight" data-value>0g</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Estimated THC percentage of final blend</span>
+              <strong id="ipr-final-percent" data-value>0.0%</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>mg THC per gram</span>
+              <strong id="ipr-mg-per-gram" data-value>0mg</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="formula-panel">
+      <summary>Formula &amp; Assumptions</summary>
+      <div class="formula-content">
+        <p>THC percentages are converted to milligrams by treating 1g as 1,000mg and applying the potency percentage.</p>
+        <ul>
+          <li>Flower THC mg = flower grams x flower THC percentage x 10</li>
+          <li>Concentrate THC mg = concentrate grams x concentrate THC percentage x 10</li>
+          <li>Total THC mg = flower THC mg + concentrate THC mg, reduced by loss percentage</li>
+          <li>Total blend weight = flower grams + concentrate grams, reduced by loss percentage</li>
+          <li>THC mg per pre-roll = total THC mg / number of pre-rolls</li>
+          <li>Final THC percentage = mg THC per gram / 10</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2007-2026 Washed Limited Co.</span>
+      <span>420Calc infused production desk.</span>
+      <span class="disclaimer">Calculations are estimates only and are not legal, tax, regulatory, labeling, or compliance advice.</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

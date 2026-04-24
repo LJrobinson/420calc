@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate dab THC milligrams from concentrate weight, THC percentage, number of dabs, and optional loss percentage.">
+  <title>Dab MG Calculator | 420Calc</title>
+  <link rel="canonical" href="https://420calc.com/dab.html">
+  <meta property="og:title" content="Dab MG Calculator | 420Calc">
+  <meta property="og:description" content="Estimate dab THC milligrams from concentrate weight, THC percentage, number of dabs, and optional loss percentage.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://420calc.com/dab.html">
+  <meta property="og:image" content="https://420calc.com/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dab MG Calculator | 420Calc">
+  <meta name="twitter:description" content="Estimate dab THC milligrams from concentrate weight, THC percentage, number of dabs, and optional loss percentage.">
+  <meta name="twitter:image" content="https://420calc.com/assets/logo.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dab">
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-brand">
+        <img src="img/logo.png" alt="420Calc logo" class="nav-logo">
+        <span>420Calc</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="bulk.html">Bulk</a>
+        <a href="ipr.html">Infused</a>
+        <a href="margin.html">Margin</a>
+        <a href="edibles.html">Edibles</a>
+        <a href="units.html">Units</a>
+        <a href="spend.html">Spend</a>
+        <a href="dab.html" aria-current="page">Dab</a>
+        <a href="rating.html">Rating</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-title" aria-labelledby="page-title">
+      <h1 id="page-title">Dab MG Calculator</h1>
+      <p>Estimate total THC, available THC after loss, milligrams per dab, and grams per dab.</p>
+    </section>
+
+    <section class="calculator-shell" aria-label="Dab milligram calculator">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Inputs</h2>
+        </div>
+        <form class="calc-form" id="dab-form">
+          <div class="field">
+            <label for="dab-weight">Concentrate weight</label>
+            <div class="input-wrap suffix">
+              <input id="dab-weight" name="dab-weight" type="number" inputmode="decimal" min="0" step="0.01" value="1">
+              <span class="input-suffix" aria-hidden="true">g</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dab-thc">THC percentage</label>
+            <div class="input-wrap suffix">
+              <input id="dab-thc" name="dab-thc" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="78">
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dab-count">Number of dabs</label>
+            <input id="dab-count" name="dab-count" type="number" inputmode="numeric" min="0" step="1" value="12">
+          </div>
+
+          <div class="field">
+            <label for="dab-loss">Loss percentage</label>
+            <div class="input-wrap suffix">
+              <input id="dab-loss" name="dab-loss" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0">
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button secondary" id="reset-results" type="button">Reset</button>
+            <button class="button" id="copy-results" type="button">Copy Results</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" id="dab-results">
+        <div class="panel-header">
+          <h2>Results</h2>
+        </div>
+        <div class="results">
+          <div class="result-hero" data-copy-row>
+            <span data-label>Estimated potency note</span>
+            <strong id="dab-note" class="rating" data-value>Moderate dab</strong>
+            <p>Based on estimated THC milligrams per dab.</p>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item" data-copy-row>
+              <span data-label>Total THC mg before loss</span>
+              <strong id="dab-before-loss" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Total THC mg after loss</span>
+              <strong id="dab-after-loss" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>mg THC per dab</span>
+              <strong id="dab-per-dab" data-value>0mg</strong>
+            </div>
+            <div class="result-item" data-copy-row>
+              <span data-label>Grams per dab</span>
+              <strong id="dab-grams-dab" data-value>0g</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="formula-panel">
+      <summary>Formula &amp; Assumptions</summary>
+      <div class="formula-content">
+        <p>THC milligrams are estimated from concentrate mass and THC percentage.</p>
+        <ul>
+          <li>mg THC = grams x 1000 x THC decimal</li>
+          <li>Loss percentage reduces the available THC estimate</li>
+          <li>mg THC per dab = total THC mg after loss / number of dabs</li>
+          <li>Grams per dab = concentrate grams / number of dabs</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2007-2026 Washed Limited Co.</span>
+      <span>420Calc dab potency desk.</span>
+      <span class="disclaimer">Calculations are estimates only and are not legal, tax, regulatory, labeling, or compliance advice.</span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
